@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynapseAI | Your Premium AI Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6e44ff;
+            --secondary: #b892ff;
+            --accent: #ff44a7;
+            --dark: #1a1a2e;
+            --darker: #0d0d1a;
+            --light: #f0f0ff;
+            --gray: #8a8aa3;
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--light);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 700px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .chat-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 50px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .model-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .model-btn {
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .model-btn.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 15px;
+            border-radius: 15px;
+            line-height: 1.5;
+        }
+
+        .user-message {
+            background: var(--gradient);
+            align-self: flex-end;
+        }
+
+        .ai-message {
+            background: rgba(255, 255, 255, 0.1);
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            gap: 15px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+        }
+
+        .chat-input input:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        .send-btn {
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .api-integration {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .api-integration h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .api-integration p {
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .api-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .api-form input {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+        }
+
+        .api-form button {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>SynapseAI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#">About</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Login</button>
+                <button class="btn btn-primary">Sign Up</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Your AI Friend for the Modern World</h1>
+            <p>Experience the next generation of AI companionship with seamless integration of DeepSeek and OpenAI technologies in one powerful platform.</p>
+            <button class="btn btn-primary">Start Chatting Now</button>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Dual AI Technology</h3>
+                <p>Leverage the combined power of DeepSeek and OpenAI models for more intelligent and contextual conversations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3>Personalized Experience</h3>
+                <p>Your AI friend learns from your interactions to provide increasingly relevant and personalized responses.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Premium Security</h3>
+                <p>Enterprise-grade encryption ensures your conversations remain private and secure at all times.</p>
+            </div>
+        </section>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3>Chat with SynapseAI</h3>
+                <div class="model-selector">
+                    <button class="model-btn active">DeepSeek</button>
+                    <button class="model-btn">OpenAI</button>
+                    <button class="model-btn">Auto-Select</button>
+                </div>
+            </div>
+            <div class="chat-messages">
+                <div class="message ai-message">
+                    Hi there! I'm your AI friend. How can I help you today?
+                </div>
+                <div class="message user-message">
+                    Can you tell me a fun fact about space?
+                </div>
+                <div class="message ai-message">
+                    Absolutely! Did you know that a day on Mercury lasts longer than its year? Mercury rotates very slowly on its axis but orbits the sun quickly!
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type your message here...">
+                <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <section class="api-integration">
+            <h2>One-Click API Integration</h2>
+            <p>Connect your DeepSeek and OpenAI API keys to unlock the full potential of your AI companion. Your keys are encrypted and stored securely.</p>
+            <div class="api-form">
+                <input type="text" placeholder="DeepSeek API Key">
+                <input type="text" placeholder="OpenAI API Key">
+                <button>Connect & Activate</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2023 SynapseAI. All rights reserved. | Premium AI Companion Technology</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simulated API integration for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            const sendButton = document.querySelector('.send-btn');
+            const chatInput = document.querySelector('.chat-input input');
+            const chatMessages = document.querySelector('.chat-messages');
+            const modelButtons = document.querySelectorAll('.model-btn');
+            
+            // Model selection
+            modelButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    modelButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Send message function
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addMessage(message, 'user');
+                    chatInput.value = '';
+                    
+                    // Simulate AI response
+                    setTimeout(() => {
+                        // This would be replaced with actual API calls
+                        const responses = [
+                            "That's an interesting question! Based on my knowledge...",
+                            "I'm glad you asked that. Here's what I think...",
+                            "Great question! Let me share some insights about that...",
+                            "I've been thinking about that too. Here's my perspective...",
+                            "Thanks for sharing! Here's what I know about that topic..."
+                        ];
+                        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                        addMessage(randomResponse, 'ai');
+                    }, 1000);
+                }
+            }
+            
+            function addMessage(text, sender) {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message');
+                messageElement.classList.add(sender + '-message');
+                messageElement.textContent = text;
+                
+                chatMessages.appendChild(messageElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Simulate API connection
+            const apiForm = document.querySelector('.api-form');
+            apiForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('API keys connected successfully! Simulation mode activated.');
+            });
+        });
+    </script>
+</body>
+</html>
